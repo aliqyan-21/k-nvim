@@ -138,3 +138,9 @@ opt.inccommand = 'split'
 -- opt.scrolloff = 15
 
 opt.virtualedit = 'block'
+
+vim.filetype.add({
+  extension = {
+    bok = 'bedrock',
+  },
+})

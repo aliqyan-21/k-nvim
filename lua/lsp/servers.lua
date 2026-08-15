@@ -34,7 +34,7 @@ local configs = {
 
 -- Mason-LSPconfig setup
 mason_lspconfig.setup({
-  ensure_installed = { "lua_ls", "jsonls", "cssls", "html", "clangd", "gopls", "ols", "zls" },
+  ensure_installed = { "lua_ls", "jsonls", "cssls", "html", "clangd", "gopls", "ols", "zls", "rust_analyzer" },
   automatic_installation = true,
 })
 

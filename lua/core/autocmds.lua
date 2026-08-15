@@ -59,3 +59,10 @@ local function toggle_autosave()
 end
 
 vim.api.nvim_create_user_command("AutoSave", toggle_autosave, {})
+
+vim.api.nvim_create_autocmd('FileType', {
+  pattern = 'bedrock',
+  callback = function()
+    vim.treesitter.start()
+  end,
+})
