@@ -66,3 +66,31 @@ vim.api.nvim_create_autocmd('FileType', {
     vim.treesitter.start()
   end,
 })
+
+-- git blame
+local function git_blame(opts)
+  local bufnr = vim.api.nvim_get_current_buf()
+  local filename = vim.api.nvim_buf_get_name(bufnr)
+
+  if filename == "" then
+    print("Buffer has no file name")
+    return
+  end
+
+  local start_line = opts.line1
+  local end_line = opts.line2
+
+  local cmd = string.format("git blame -L %d,%d %s", start_line, end_line, vim.fn.shellescape(filename))
+  local blame_output = vim.fn.systemlist(cmd)
+
+  if vim.v.shell_error ~= 0 then
+    print("Not a git repository or file not tracked by git")
+    return
+  end
+
+  for _, line in ipairs(blame_output) do
+    print(line)
+  end
+end
+
+vim.api.nvim_create_user_command("GitBlame", git_blame, { range = true })

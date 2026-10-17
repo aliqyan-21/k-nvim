@@ -11,6 +11,22 @@ local capabilities = vim.lsp.protocol.make_client_capabilities()
 capabilities = cmp_lsp.default_capabilities(capabilities)
 
 local configs = {
+  basedpyright = {
+    settings = {
+      basedpyright = {
+        analysis = {
+          typeCheckingMode = "basic",
+          diagnosticSeverityOverrides = {
+            reportMissingImports = "warning",
+            reportMissingTypeStubs = "none",
+            reportUnusedImport = "warning",
+            reportUnusedVariable = "warning",
+            reportGeneralTypeIssues = "warning",
+          },
+        },
+      },
+    },
+  },
   lua_ls = {
     settings = {
       Lua = {
@@ -34,13 +50,14 @@ local configs = {
 
 -- Mason-LSPconfig setup
 mason_lspconfig.setup({
-  ensure_installed = { "lua_ls", "jsonls", "cssls", "html", "clangd", "gopls", "ols", "zls", "rust_analyzer" },
+  ensure_installed = { "lua_ls", "jsonls", "cssls", "html", "clangd", "gopls", "ols", "zls", "rust_analyzer", "basedpyright", "ruff" },
   automatic_installation = true,
 })
 
 -- config, enable
 local all_servers = mason_lspconfig.get_installed_servers()
 -- table.insert(all_servers, "anyls")
+table.insert(all_servers, "ocamllsp")
 for _, server in ipairs(all_servers) do
   local config = vim.tbl_deep_extend("force", {
     capabilities = capabilities,
