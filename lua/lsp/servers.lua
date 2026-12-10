@@ -36,15 +36,23 @@ local configs = {
       },
     },
   },
-  ols = {
-    init_options = {
-      collections = {
-        { name = "core",   path = vim.fn.expand('~/Downloads/dev_tools/Odin/core') },
-        { name = "shared", path = vim.fn.expand('~/Downloads/dev_tools/Odin/shared') },
-        { name = "vendor", path = vim.fn.expand('~/Downloads/dev_tools/Odin/vendor') },
-        { name = "base",   path = vim.fn.expand('~/Downloads/dev_tools/Odin/base') },
-      },
-    },
+  -- ols = {
+  --   init_options = {
+  --     collections = {
+  --       { name = "core",   path = vim.fn.expand('~/Downloads/dev_tools/Odin/core') },
+  --       { name = "shared", path = vim.fn.expand('~/Downloads/dev_tools/Odin/shared') },
+  --       { name = "vendor", path = vim.fn.expand('~/Downloads/dev_tools/Odin/vendor') },
+  --       { name = "base",   path = vim.fn.expand('~/Downloads/dev_tools/Odin/base') },
+  --     },
+  --   },
+  -- },
+  millet = {
+    root_dir = function(bufnr, on_dir)
+      local fname = vim.api.nvim_buf_get_name(bufnr)
+      local root = vim.fs.root(fname, { "millet.toml", ".git" })
+      -- Fall back to the file's own directory if no root marker exists
+      on_dir(root or vim.fs.dirname(fname))
+    end,
   },
 }
 
@@ -57,7 +65,8 @@ mason_lspconfig.setup({
 -- config, enable
 local all_servers = mason_lspconfig.get_installed_servers()
 -- table.insert(all_servers, "anyls")
-table.insert(all_servers, "ocamllsp")
+table.insert(all_servers, "hls")
+table.insert(all_servers, "millet")
 for _, server in ipairs(all_servers) do
   local config = vim.tbl_deep_extend("force", {
     capabilities = capabilities,
